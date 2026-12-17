@@ -1,0 +1,16 @@
+# Smithery configuration file: https://smithery.ai/docs/config#smitheryyaml
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required: []
+    properties:
+      apifyToken:
+        type: string
+        description: Optional Apify API token for multi-company cloud batch extraction (leave empty for instant zero-API-key SEC EDGAR XBRL & arXiv/PubMed direct mode)
+  commandFunction: |-
+    (config) => ({
+      command: "python3",
+      args: ["/app/sec_arxiv_rag_mcp.py", "mcp"],
+      env: config && config.apifyToken ? { APIFY_TOKEN: config.apifyToken } : {}
+    })
