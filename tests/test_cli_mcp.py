@@ -82,5 +82,47 @@ class TestSecArxivRagMcp(unittest.TestCase):
         self.assertEqual(len(json.loads(c3["result"]["content"][0]["text"])), 2)
 
 
+
+    def test_direct_xbrl_and_ixbrl_parser(self):
+        fake_facts = {
+            "facts": {
+                "us-gaap": {
+                    "Revenues": {
+                        "units": {
+                            "USD": [
+                                {"val": 100000000.0, "start": "2024-01-01", "end": "2024-12-31", "form": "10-K", "fp": "FY", "filed": "2025-02-15"},
+                                {"val": 125000000.0, "start": "2025-01-01", "end": "2025-12-31", "form": "10-K", "fp": "FY", "filed": "2026-02-15"},
+                            ]
+                        }
+                    },
+                    "OperatingIncomeLoss": {
+                        "units": {
+                            "USD": [
+                                {"val": 25000000.0, "start": "2025-01-01", "end": "2025-12-31", "form": "10-K", "fp": "FY", "filed": "2026-02-15"}
+                            ]
+                        }
+                    },
+                    "NetIncomeLoss": {
+                        "units": {
+                            "USD": [
+                                {"val": 20000000.0, "start": "2025-01-01", "end": "2025-12-31", "form": "10-K", "fp": "FY", "filed": "2026-02-15"}
+                            ]
+                        }
+                    },
+                }
+            }
+        }
+        snap = mod.parse_xbrl_companyfacts(fake_facts)
+        self.assertEqual(snap["revenueUsd"], 125000000.0)
+        self.assertEqual(snap["revenueYoyPct"], 25.0)
+        self.assertEqual(snap["operatingMarginPct"], 20.0)
+        chunks = mod._strip_ixbrl_to_chunks(
+            "<html><body><div>Item 7. Management Discussion and Analysis</div>"
+            "<p>" + ("Revenue grew strongly across data center segments with expanding operating leverage. " * 4) + "</p></body></html>"
+        )
+        self.assertTrue(len(chunks) >= 1)
+        self.assertIn("Item 7", chunks[0][0])
+
+
 if __name__ == "__main__":
     unittest.main()
