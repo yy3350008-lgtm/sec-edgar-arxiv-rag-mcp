@@ -4,7 +4,7 @@
 
 [![Install in Cursor](https://img.shields.io/badge/Cursor-1--Click_Install_MCP-000000?logo=cursor)](https://cursor.com/en/install-mcp?name=sec-edgar-arxiv-rag&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyJnaXQraHR0cHM6Ly9naXRodWIuY29tL3l5MzM1MDAwOC1sZ3RtL3NlYy1lZGdhci1hcnhpdi1yYWctbWNwIiwibWNwIl0sImVudiI6eyJBUElGWV9UT0tFTiI6IllPVVJfRlJFRV9BUElGWV9UT0tFTiJ9fQ%3D%3D)
 [![Install in VS Code](https://img.shields.io/badge/VS_Code-1--Click_Install_MCP-007ACC?logo=visualstudiocode)](https://insiders.vscode.dev/redirect/mcp/install?name=sec-edgar-arxiv-rag&config=%7B%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22git%2Bhttps%3A//github.com/yy3350008-lgtm/sec-edgar-arxiv-rag-mcp%22%2C%22mcp%22%5D%2C%22env%22%3A%7B%22APIFY_TOKEN%22%3A%22YOUR_FREE_APIFY_TOKEN%22%7D%7D)
-[![Release v0.2.0](https://img.shields.io/badge/Release-v0.2.0_(.whl_%2B_.mcpb)-blue)](https://github.com/yy3350008-lgtm/sec-edgar-arxiv-rag-mcp/releases/latest)
+[![Release v0.2.1](https://img.shields.io/badge/Release-v0.2.1_(.whl_%2B_.mcpb)-blue)](https://github.com/yy3350008-lgtm/sec-edgar-arxiv-rag-mcp/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 **[English](README.md) · [简体中文 Showcase](README_ZH.md) · [Read the Benchmark Tutorial on DEV.to](https://dev.to/yy3350008lgtm/stop-feeding-15-mb-ixbrl-html-to-llms-zero-clone-sec-edgar-xbrl-arxivpubmed-rag-via-mcp-in-1-3706)**
@@ -19,13 +19,13 @@ Connect **Claude Desktop, Cursor, Windsurf, Cline, VS Code Copilot, or CI pipeli
 # 1) uvx — Fastest 1-line run (or prebuilt GitHub Release wheel, <1s, no git needed)
 uvx git+https://github.com/yy3350008-lgtm/sec-edgar-arxiv-rag-mcp sec NVDA --demo --format markdown
 uvx git+https://github.com/yy3350008-lgtm/sec-edgar-arxiv-rag-mcp peers NVDA MSFT --demo --format markdown
-uvx https://github.com/yy3350008-lgtm/sec-edgar-arxiv-rag-mcp/releases/latest/download/sec_edgar_arxiv_rag_mcp-0.2.0-py3-none-any.whl papers --demo --format markdown
+uvx https://github.com/yy3350008-lgtm/sec-edgar-arxiv-rag-mcp/releases/latest/download/sec_edgar_arxiv_rag_mcp-0.2.1-py3-none-any.whl papers --demo --format markdown
 
 # 2) npx — For Node.js / TypeScript environments (uses system Python 3.10+)
 npx -y github:yy3350008-lgtm/sec-edgar-arxiv-rag-mcp peers --demo --format markdown
 
 # 3) pip — Global / virtualenv CLI install directly from GitHub Release wheel or git
-pip install https://github.com/yy3350008-lgtm/sec-edgar-arxiv-rag-mcp/releases/latest/download/sec_edgar_arxiv_rag_mcp-0.2.0-py3-none-any.whl
+pip install https://github.com/yy3350008-lgtm/sec-edgar-arxiv-rag-mcp/releases/latest/download/sec_edgar_arxiv_rag_mcp-0.2.1-py3-none-any.whl
 # (or: pip install git+https://github.com/yy3350008-lgtm/sec-edgar-arxiv-rag-mcp)
 sec-edgar-arxiv-rag-mcp sec NVDA --demo --format markdown
 ```

@@ -8,12 +8,12 @@
     "url": "https://github.com/yy3350008-lgtm/sec-edgar-arxiv-rag-mcp",
     "source": "github"
   },
-  "version": "0.2.0",
+  "version": "0.2.1",
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/yy3350008-lgtm/sec-edgar-arxiv-rag-mcp/releases/download/v0.2.0/sec-edgar-arxiv-rag-mcp.mcpb",
-      "fileSha256": "a0c2c1241f5b91b2eb7d48e6d2a5de92278764ed430acc35d7118d924571d70b",
+      "identifier": "https://github.com/yy3350008-lgtm/sec-edgar-arxiv-rag-mcp/releases/download/v0.2.1/sec-edgar-arxiv-rag-mcp.mcpb",
+      "fileSha256": "6c119cf0cfc3bfa46b588f104fa5cf87d762485f5df673cd0184fe0542a8c228",
       "transport": {
         "type": "stdio"
       },
