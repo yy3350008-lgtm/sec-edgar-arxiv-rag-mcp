@@ -122,6 +122,12 @@ class TestSecArxivRagMcp(unittest.TestCase):
         )
         self.assertTrue(len(chunks) >= 1)
         self.assertIn("Item 7", chunks[0][0])
+        rep = mod.compare_sec_financial_peers(["NVDA", "MSFT"], demo=True, token="")
+        self.assertEqual(
+            rep["oneClickCloudBatchUrl"],
+            "https://console.apify.com/actors/ponderable_zeitgeist~sec-edgar-financial-filings-ai-rag-extractor/input",
+        )
+        self.assertIn(rep["oneClickCloudBatchUrl"], mod.render_peers_markdown(rep))
 
 
 if __name__ == "__main__":

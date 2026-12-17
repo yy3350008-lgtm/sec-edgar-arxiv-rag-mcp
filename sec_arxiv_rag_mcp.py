@@ -717,7 +717,15 @@ def compare_sec_financial_peers(
                 "filingUrl": r.get("filingUrl"),
             }
     peers = list(seen.values())
-    return {"companiesCompared": len(peers), "peers": peers}
+    result: dict[str, Any] = {"companiesCompared": len(peers), "peers": peers}
+    if not (token or os.environ.get("APIFY_TOKEN", "")).strip():
+        result["oneClickCloudBatchUrl"] = "https://console.apify.com/actors/ponderable_zeitgeist~sec-edgar-financial-filings-ai-rag-extractor/input"
+        result["cloudBatchNote"] = (
+            "Zero-key direct mode active. For 10+ ticker parallel XBRL + full Item 1A/7 RAG chunk datasets "
+            "($5/mo free Apify credit, no card): "
+            "https://console.apify.com/actors/ponderable_zeitgeist~sec-edgar-financial-filings-ai-rag-extractor/input"
+        )
+    return result
 
 
 def search_arxiv_pubmed_rag(
@@ -788,6 +796,11 @@ def render_peers_markdown(report: dict[str, Any]) -> str:
             f"| **{p.get('ticker', '-')}** | {str(p.get('companyName') or '-')[:24]} | `{p.get('latestForm', '-')}` | "
             f"{_fmt_billions(p.get('revenueUsd'))} | {yoy} | {opm} | {_fmt_billions(p.get('netIncomeUsd'))} | "
             f"{_fmt_billions(p.get('cashAndEquivalentsUsd'))} | {lta} | {p.get('dilutedEps', '-')} |"
+        )
+    if report.get("oneClickCloudBatchUrl"):
+        lines.append("")
+        lines.append(
+            f"*1-Click Multi-Ticker Cloud XBRL + Item 1A/7 RAG Dataset ($5/mo free Apify credit, no card):* {report['oneClickCloudBatchUrl']}"
         )
     return "\n".join(lines)
 
