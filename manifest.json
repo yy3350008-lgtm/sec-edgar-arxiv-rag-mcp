@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "sec-edgar-arxiv-rag-mcp",
   "display_name": "SEC EDGAR XBRL Filings & arXiv / PubMed Paper RAG",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Extract SEC EDGAR 10-K/10-Q/8-K US-GAAP XBRL financials & RAG chunks, and search arXiv, PubMed & OpenAlex papers with BibTeX.",
   "author": {
     "name": "Zayne Yang",

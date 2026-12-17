@@ -1,6 +1,6 @@
 {
   "name": "sec-edgar-arxiv-rag-mcp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Zero-dependency CLI, GitHub Action & MCP Server for SEC EDGAR 10-K/10-Q/8-K XBRL Financial Filings RAG and arXiv / PubMed / OpenAlex Scientific Paper RAG.",
   "type": "module",
   "license": "MIT",
