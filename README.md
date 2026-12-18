@@ -30,7 +30,7 @@ pip install https://github.com/yy3350008-lgtm/sec-edgar-arxiv-rag-mcp/releases/l
 sec-edgar-arxiv-rag-mcp sec NVDA --demo --format markdown
 ```
 
-- **Zero-Install Browser Playground ($5/mo free Apify starter credit = ~1,500+ runs, no card needed):**
+- **Zero-Install Browser Playground ($5/mo free Apify starter credit = ~1,000 SEC filings or ~1,660 research papers/mo free, no card needed):**
   - **[Run SEC EDGAR 10-K/10-Q/8-K XBRL Financial RAG Extractor in Browser](https://apify.com/ponderable_zeitgeist/sec-edgar-financial-filings-ai-rag-extractor)** (`ponderable_zeitgeist/sec-edgar-financial-filings-ai-rag-extractor`)
   - **[Run arXiv, PubMed & OpenAlex Scientific Paper RAG Extractor in Browser](https://apify.com/ponderable_zeitgeist/arxiv-pubmed-research-paper-rag-extractor)** (`ponderable_zeitgeist/arxiv-pubmed-research-paper-rag-extractor`)
 - **1-Click Claude Desktop Extension (`.mcpb`):** Download [`sec-edgar-arxiv-rag-mcp.mcpb`](https://github.com/yy3350008-lgtm/sec-edgar-arxiv-rag-mcp/releases/latest/download/sec-edgar-arxiv-rag-mcp.mcpb) and double-click to install.
