@@ -11,6 +11,11 @@ import sec_arxiv_rag_mcp as mod  # noqa: E402
 
 
 class TestSecArxivRagMcp(unittest.TestCase):
+    def test_zero_arg_defaults_to_mcp_stdio(self):
+        req = json.dumps({"jsonrpc": "2.0", "id": 99, "method": "initialize"}) + "\n"
+        r = subprocess.run([sys.executable, str(ROOT / "sec_arxiv_rag_mcp.py")], input=req, capture_output=True, text=True, encoding="utf-8", check=True)
+        self.assertEqual(json.loads(r.stdout.strip())["result"]["serverInfo"]["version"], "0.2.2")
+
     def test_store_urls_valid(self):
         self.assertEqual(mod.SEC_STORE_URL, "https://apify.com/ponderable_zeitgeist/sec-edgar-financial-filings-ai-rag-extractor")
         self.assertEqual(mod.ARXIV_STORE_URL, "https://apify.com/ponderable_zeitgeist/arxiv-pubmed-research-paper-rag-extractor")

@@ -620,7 +620,7 @@ def _load_demo(filename: str) -> list[dict[str, Any]]:
 
 
 def call_apify_actor(actor_slug: str, payload: dict[str, Any], token: str | None = None, timeout: int = 180) -> list[dict[str, Any]]:
-    api_token = (token or os.environ.get("APIFY_TOKEN", "")).strip()
+    api_token = (token or (os.environ.get("APIFY_TOKEN") or os.environ.get("APIFY_API_TOKEN") or "")).strip()
     if not api_token:
         store_link = SEC_STORE_URL if "sec-edgar" in actor_slug else ARXIV_STORE_URL
         raise RuntimeError(
@@ -671,7 +671,7 @@ def extract_sec_edgar_filings(
         "extractFilingMarkdownChunks": bool(extract_markdown_chunks),
         "maxChunksPerFiling": max(1, min(int(max_chunks_per_filing), 40)),
     }
-    if (token or os.environ.get("APIFY_TOKEN", "")).strip():
+    if (token or (os.environ.get("APIFY_TOKEN") or os.environ.get("APIFY_API_TOKEN") or "")).strip():
         return call_apify_actor(SEC_EDGAR_ACTOR, payload, token=token)
     return _direct_sec_edgar_extract(
         tickers=tickers,
@@ -726,7 +726,7 @@ def compare_sec_financial_peers(
             }
     peers = list(seen.values())
     result: dict[str, Any] = {"companiesCompared": len(peers), "peers": peers}
-    if not (token or os.environ.get("APIFY_TOKEN", "")).strip():
+    if not (token or (os.environ.get("APIFY_TOKEN") or os.environ.get("APIFY_API_TOKEN") or "")).strip():
         result["oneClickCloudBatchUrl"] = "https://console.apify.com/actors/ponderable_zeitgeist~sec-edgar-financial-filings-ai-rag-extractor/input"
         result["cloudBatchNote"] = (
             "Zero-key direct mode active. For 10+ ticker parallel XBRL + full Item 1A/7 RAG chunk datasets "
@@ -754,7 +754,7 @@ def search_arxiv_pubmed_rag(
         "maxPapersPerSource": max(1, min(int(max_papers_per_source), 50)),
         "minPublicationYear": max(1990, min(int(min_publication_year), 2030)),
     }
-    if (token or os.environ.get("APIFY_TOKEN", "")).strip():
+    if (token or (os.environ.get("APIFY_TOKEN") or os.environ.get("APIFY_API_TOKEN") or "")).strip():
         return call_apify_actor(ARXIV_PUBMED_ACTOR, payload, token=token)
     return _direct_search_papers(
         queries=q_list,
@@ -1056,7 +1056,10 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    args = build_parser().parse_args(argv)
+    args_in = sys.argv[1:] if argv is None else argv
+    if not args_in:
+        return run_mcp_stdio()
+    args = build_parser().parse_args(args_in)
     if args.cmd == "mcp":
         return run_mcp_stdio()
     if args.cmd == "sec":
