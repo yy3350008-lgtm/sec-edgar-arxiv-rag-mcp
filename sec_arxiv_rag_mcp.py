@@ -13,7 +13,15 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
-__version__ = "0.2.1"
+__version__ = "0.2.2"
+
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        try:
+            _stream.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
+
 
 SEC_EDGAR_ACTOR = "ponderable_zeitgeist~sec-edgar-financial-filings-ai-rag-extractor"
 ARXIV_PUBMED_ACTOR = "ponderable_zeitgeist~arxiv-pubmed-research-paper-rag-extractor"
