@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,13 +8,15 @@ version = "0.2.2"
 description = "Zero-dependency CLI, GitHub Action & MCP Server for SEC EDGAR 10-K/10-Q/8-K XBRL Financial Filings RAG and arXiv / PubMed / OpenAlex Scientific Paper RAG."
 readme = "README.md"
 requires-python = ">=3.10"
-license = {text = "MIT"}
+license = "MIT"
 authors = [{name = "Zayne Yang"}]
 keywords = ["sec-edgar", "xbrl", "10-k", "10-q", "financial-rag", "quant-finance", "arxiv", "pubmed", "openalex", "scientific-rag", "mcp", "mcp-server", "apify"]
 dependencies = []
 
 [project.urls]
 Homepage = "https://github.com/yy3350008-lgtm/sec-edgar-arxiv-rag-mcp"
+Repository = "https://github.com/yy3350008-lgtm/sec-edgar-arxiv-rag-mcp"
+Issues = "https://github.com/yy3350008-lgtm/sec-edgar-arxiv-rag-mcp/issues"
 "SEC EDGAR Financial Filings RAG Actor" = "https://apify.com/ponderable_zeitgeist/sec-edgar-financial-filings-ai-rag-extractor"
 "arXiv & PubMed Research Paper RAG Actor" = "https://apify.com/ponderable_zeitgeist/arxiv-pubmed-research-paper-rag-extractor"
 
